@@ -1,0 +1,110 @@
+/* ============================================================
+   DUBRI TIMIYAN FOUNDATION — INNER PAGES COMPOSITION v1.0
+   Sprint 7. Requires all frozen layers. Composition only:
+   no new tokens, no new components — arrangements of existing
+   primitives (page hero, data table, form card, detail rows).
+   ============================================================ */
+
+/* Page hero — the hero component, subpage register */
+.page-hero {
+  background: var(--grad-dusk);
+  color: var(--foam);
+  padding-top: calc(var(--nav-height) + var(--space-9));
+  padding-bottom: var(--space-9);
+  position: relative;
+  overflow: hidden;
+}
+.page-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(0,183,232,0.14) 1.2px, transparent 1.6px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(180deg, transparent 0%, black 55%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 55%);
+  pointer-events: none;
+}
+.page-hero .breadcrumbs { margin-bottom: var(--space-5); }
+.page-hero-title {
+  font-family: var(--font-display);
+  font-size: var(--text-display-xl);
+  font-weight: 500;
+  line-height: var(--leading-tight);
+  margin: 0 0 var(--space-4);
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.page-hero-title em { font-style: italic; color: var(--dubri-cyan); }
+.page-hero .lede { font-size: var(--text-body-lg); color: var(--foam-soft); max-width: 38rem; margin: 0; }
+
+/* Prose column for long-form pages */
+.prose { max-width: var(--container-sm); }
+.prose p { color: var(--ink-soft); margin: 0 0 var(--space-4); }
+.prose .h3, .prose .h4 { margin-top: var(--space-7); }
+
+/* Data table — schools registry (tokens only) */
+.data-table { width: 100%; border-collapse: collapse; font-size: var(--text-small); }
+.data-table th {
+  font-family: var(--font-data);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 2px solid var(--river);
+}
+.data-table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+  vertical-align: top;
+}
+.data-table td:first-child { color: var(--ink); font-weight: 500; }
+.data-table tr:hover td { background: rgba(11,111,164,0.03); }
+.data-table .badge { vertical-align: middle; }
+
+/* Detail rows — offices, facts (programme-row pattern reused) */
+.fact-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.fact-list li {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-small);
+}
+.fact-list .fact-key { font-family: var(--font-data); font-size: var(--text-caption); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--ink-faint); padding-top: 2px; }
+.fact-list .fact-val { color: var(--ink); }
+
+/* Two-column page layouts (contact, volunteer, donate) */
+.split { display: grid; grid-template-columns: 5fr 6fr; gap: var(--space-10); align-items: start; }
+.split .card { padding: var(--space-7); }
+
+/* Story/album grids reuse .grid + frozen cards */
+.cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+.cards-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-5); }
+
+/* Programme detail block — index row expanded */
+.programme-detail {
+  display: grid;
+  grid-template-columns: 72px 1fr 320px;
+  gap: var(--space-6);
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+  /* Deep-link targets (e.g. programmes.html#awareness) must land
+     below the fixed nav, not tucked under it. */
+  scroll-margin-top: calc(var(--nav-height) + var(--space-4));
+}
+.programme-detail .photo { border-radius: var(--radius-md); }
+
+@media (max-width: 1024px) {
+  .split, .cards-3 { grid-template-columns: 1fr 1fr; }
+  .programme-detail { grid-template-columns: 56px 1fr; }
+  .programme-detail .photo { grid-column: 2; max-width: 420px; }
+}
+@media (max-width: 768px) {
+  .split, .cards-3, .cards-2 { grid-template-columns: 1fr; }
+  .fact-list li { grid-template-columns: 1fr; gap: var(--space-1); }
+  .data-table { display: block; overflow-x: auto; }
+}

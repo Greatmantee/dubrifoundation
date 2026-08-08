@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dubri Timiyan Foundation — Impacting Society Differently</title>
+<meta name="robots" content="noindex"><!-- remove at launch (Sprint 6) -->
+<link rel="stylesheet" href="design-system.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="preload" as="image" type="image/avif" href="images/hero-portrait-560.avif" imagesrcset="images/hero-portrait-560.avif 560w, images/hero-portrait-1120.avif 1120w" imagesizes="(max-width: 768px) 90vw, 40vw" fetchpriority="high">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
+</head>
+<body>
+
+<div class="loader" aria-hidden="true">
+  <svg class="loader-river" viewBox="0 0 420 80" fill="none">
+    <path class="loader-path" d="M8 48 C 70 12, 130 76, 200 42 S 330 14, 412 46"/>
+    <circle class="loader-light" cx="90" cy="38" r="4"/>
+    <circle class="loader-light" cx="200" cy="42" r="4"/>
+    <circle class="loader-light" cx="300" cy="30" r="4"/>
+    <circle class="loader-light" cx="380" cy="42" r="4"/>
+  </svg>
+  <span class="loader-word">Impacting Society Differently</span>
+</div>
+<div class="route-curtain" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"></div>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<div class="page">
+
+<header>
+  <nav class="nav" aria-label="Primary">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#main"><img class="nav-brand-logo nav-brand-logo--dark" src="images/logo.png" alt="Dubri Timiyan Foundation" width="339" height="83"><img class="nav-brand-logo nav-brand-logo--light" src="images/logo-light.png" alt="" aria-hidden="true" width="339" height="83"></a>
+      <ul class="nav-links">
+        <li><button class="nav-link" data-mega-trigger aria-controls="mega-programmes" aria-expanded="false" aria-haspopup="true">Programmes <svg class="chevron" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></button></li>
+        <li><a class="nav-link" href="impact.html">Impact</a></li>
+        <li><a class="nav-link" href="stories.html">Stories</a></li>
+        <li><a class="nav-link" href="media.html">Media</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+      </ul>
+      <a class="btn btn--primary btn--sm nav-cta" href="donate.html">Support the work</a>
+      <button class="nav-burger" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="mega" id="mega-programmes">
+    <div class="mega-inner">
+      <div class="mega-intro">
+        <span class="eyebrow">Programmes</span>
+        <h3>Five ways one vision moves</h3>
+        <p>Every initiative flows from a single belief: education first. These are the five channels it travels through.</p>
+        <a class="btn btn--ghost btn--sm" href="programmes.html">View all programmes</a>
+      </div>
+      <ul class="mega-items">
+        <li class="mega-item"><a href="programmes.html#awareness" data-programme="awareness"><span class="icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V8l8-4 8 4v11"/><path d="M9 19v-6h6v6"/></svg></span><span><span class="mega-item-title">Educational Awareness</span><span class="mega-item-desc">Career seminars &amp; school visits</span></span></a></li>
+        <li class="mega-item"><a href="programmes.html#scholarships" data-programme="scholarships"><span class="icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.5 5.3 5.5.8-4 4 1 5.9-5-2.8-5 2.8 1-5.9-4-4 5.5-.8z"/></svg></span><span><span class="mega-item-title">Scholarships</span><span class="mega-item-desc">Rewarding academic excellence</span></span></a></li>
+        <li class="mega-item"><a href="programmes.html#support" data-programme="support"><span class="icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h7a3 3 0 0 1 3 3v10a2 2 0 0 0-2-2H4z"/><path d="M20 6h-6v11a2 2 0 0 1 2 2h4z"/></svg></span><span><span class="mega-item-title">Educational Support</span><span class="mega-item-desc">Books, materials &amp; computers</span></span></a></li>
+        <li class="mega-item"><a href="programmes.html#experiential" data-programme="experiential"><span class="icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 13c3-4 6 4 9 0s6 4 9 0"/><path d="M3 18c3-4 6 4 9 0s6 4 9 0"/></svg></span><span><span class="mega-item-title">Experiential Learning</span><span class="mega-item-desc">Excursions beyond the classroom</span></span></a></li>
+        <li class="mega-item"><a href="programmes.html#leadership" data-programme="leadership"><span class="icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="2 4"/></svg></span><span><span class="mega-item-title">Leadership &amp; Community</span><span class="mega-item-desc">Mentorship, sports &amp; volunteering</span></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <ul class="mobile-nav-links">
+      <li style="--i:0">
+        <button class="mobile-nav-link" data-sub-trigger aria-controls="msub-prog" aria-expanded="false" style="width:100%; background:none; border:0; border-bottom:1px solid rgba(242,247,245,0.10); text-align:left; cursor:pointer;"><span class="mobile-nav-index">01</span> Programmes</button>
+        <ul class="mobile-nav-sub" id="msub-prog">
+          <li><a href="programmes.html#awareness">Educational Awareness</a></li>
+          <li><a href="programmes.html#scholarships">Scholarships</a></li>
+          <li><a href="programmes.html#support">Educational Support</a></li>
+          <li><a href="programmes.html#experiential">Experiential Learning</a></li>
+          <li><a href="programmes.html#leadership">Leadership &amp; Community</a></li>
+        </ul>
+      </li>
+      <li style="--i:1"><a class="mobile-nav-link" href="impact.html"><span class="mobile-nav-index">02</span> Impact</a></li>
+      <li style="--i:2"><a class="mobile-nav-link" href="stories.html"><span class="mobile-nav-index">03</span> Stories</a></li>
+      <li style="--i:3"><a class="mobile-nav-link" href="media.html"><span class="mobile-nav-index">04</span> Media</a></li>
+      <li style="--i:4"><a class="mobile-nav-link" href="about.html"><span class="mobile-nav-index">05</span> About</a></li>
+    </ul>
+    <div class="mobile-nav-footer">
+      <a class="btn btn--primary" href="donate.html">Support the work</a>
+      <span class="caption" style="color: var(--foam-soft);">Impacting Society Differently</span>
+    </div>
+  </div>
+</header>
+
+<main class="page-main" id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" data-theme="dark" aria-label="Introduction">
+    <div class="container container--xl">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">A foundation of the Niger Delta</span>
+          <h1 class="hero-title">Where the river goes, <em>education follows.</em></h1>
+          <p class="hero-lede">Across the riverine communities of the Niger Delta, one foundation travels school to school — carrying mentorship, materials, and the belief that a child of nobody can become somebody.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary btn--lg" href="#programmes">Explore the work</a>
+            <a class="river-link nav-text" href="#story">Read the story</a>
+          </div>
+          <div class="hero-meta">
+            <span class="hero-meta-item"><strong>Founded 2024</strong>Gbaramatu Kingdom</span>
+            <span class="hero-meta-item"><strong>9,500+</strong>Students impacted across the Niger Delta</span>
+            <span class="hero-meta-item"><strong>Education first</strong>Before everything</span>
+          </div>
+        </div>
+        <div class="hero-figure">
+          <div class="photo photo--port photo--arch"><picture>
+            <source type="image/avif" srcset="images/hero-portrait-560.avif 560w, images/hero-portrait-1120.avif 1120w" sizes="(max-width: 768px) 90vw, 40vw">
+            <source type="image/webp" srcset="images/hero-portrait-560.webp 560w, images/hero-portrait-1120.webp 1120w" sizes="(max-width: 768px) 90vw, 40vw">
+            <img src="images/hero-portrait-560.jpg" srcset="images/hero-portrait-560.jpg 560w, images/hero-portrait-1120.jpg 1120w" sizes="(max-width: 768px) 90vw, 40vw" alt="A pupil in school uniform holds a Dubri Timiyan Foundation booklet during a school outreach in the riverine Niger Delta." width="864" height="1080" loading="eager" fetchpriority="high" decoding="async" style="object-position: center 28%;">
+          </picture><span class="photo-note">Outreach · Ogulagha</span></div>
+          <div class="photo photo--land hero-figure-inset"><picture>
+            <source type="image/avif" srcset="images/hero-inset-560.avif">
+            <source type="image/webp" srcset="images/hero-inset-560.webp">
+            <img src="images/hero-inset-560.jpg" alt="The Foundation presents a ₦50,000 scholarship cheque to a DELSU student at the Izon Cultural Day, July 2026." width="640" height="480" loading="lazy" decoding="async">
+          </picture><span class="photo-note">Scholarship · DELSU</span></div>
+        </div>
+      </div>
+    </div>
+    <svg class="hero-divider" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,40 C200,10 400,70 600,40 S1000,10 1200,40 L1200,80 L0,80 Z" fill="var(--sand)"/>
+    </svg>
+  </section>
+
+  <!-- ============ IMPACT ============ -->
+  <section class="section impact" data-theme="light" id="impact">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">The record so far</span>
+        <h2 class="h2">Impact you can count</h2>
+        <p class="lede">Not projections. Not promises. A ledger of what has already happened, drawn from the Foundation's own documented outreach.</p>
+      </div>
+      <div class="impact-ledger">
+        <div class="impact-cell">
+          <div class="impact-figure">9,500<span class="suffix">+</span></div>
+          <p class="impact-label">Students reached through documented outreach.</p>
+        </div>
+        <div class="impact-cell">
+          <div class="impact-figure">34</div>
+          <p class="impact-label">Schools visited.</p>
+        </div>
+        <div class="impact-cell">
+          <div class="impact-figure">4</div>
+          <p class="impact-label">Riverine LGAs reached.</p>
+        </div>
+        <div class="impact-cell">
+          <div class="impact-figure">₦500<span class="suffix">k</span></div>
+          <p class="impact-label">Scholarships awarded.</p>
+        </div>
+      </div>
+      <p class="impact-footnote">Figures derived from documented Dubri Timiyan Foundation outreach activities. Updated periodically as programmes are completed.</p>
+    </div>
+  </section>
+
+  <!-- ============ STORY ============ -->
+  <section class="section story" data-theme="light" id="story">
+    <div class="container container--xl">
+      <div class="story-grid">
+        <figure class="story-figure" style="margin:0;">
+          <div class="photo photo--port"><picture>
+            <source type="image/avif" srcset="images/founder-story-500.avif 500w, images/founder-story-1000.avif 1000w" sizes="(max-width: 768px) 70vw, 40vw">
+            <source type="image/webp" srcset="images/founder-story-500.webp 500w, images/founder-story-1000.webp 1000w" sizes="(max-width: 768px) 70vw, 40vw">
+            <img src="images/founder-story-500.jpg" srcset="images/founder-story-500.jpg 500w, images/founder-story-1000.jpg 1000w" sizes="(max-width: 768px) 70vw, 40vw" alt="Comrade Doubra Timiyan speaks to students during a Foundation career-choice outreach session." width="864" height="1080" loading="lazy" decoding="async"></picture></div>
+          <figcaption class="photo-caption" style="justify-content:center;">Comrade Doubra Timiyan, among students — never above them</figcaption>
+        </figure>
+        <div class="story-body">
+          <span class="eyebrow">The story</span>
+          <h2 class="h2">It begins where the roads end</h2>
+          <div class="story-prose">
+            <p>For students growing up in the riverine communities of the Niger Delta, dreams compete with distance. Schools sit far apart, learning materials are scarce, and career guidance rarely travels this far downstream. Yet in every classroom the Foundation reaches, the same thing is found waiting: ambition.</p>
+            <p>So the Foundation goes to them — by boat, community by community, school by school. Facilitators sit with students and talk about the futures available to them: medicine, engineering, technology, education, enterprise. For many young people, it is the first time anyone has asked what they want to become.</p>
+            <p>What began in 2024 as a single excursion from Gbaramatu Kingdom now moves through Delta and Bayelsa — and reaches toward the whole of the Niger Delta.</p>
+          </div>
+          <div class="story-pull">
+            <blockquote class="quote" style="margin:0;">"We want a Niger Delta where a child of nobody becomes somebody."
+              <span class="quote-attribution">— Comrade Doubra Timiyan, Founder</span>
+            </blockquote>
+          </div>
+          <a class="btn btn--ghost" href="about.html">About the Foundation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROGRAMMES ============ -->
+  <section class="section programmes" data-theme="light" id="programmes">
+    <div class="container container--xl">
+      <div class="programmes-grid">
+        <div>
+          <div class="section-header" style="margin-bottom: var(--space-7);">
+            <span class="eyebrow">Programmes</span>
+            <h2 class="h2">Five channels, one current</h2>
+          </div>
+          <div class="programme-index">
+            <a class="programme-row" href="programmes.html#awareness" data-programme="awareness">
+              <span class="programme-num">01</span>
+              <span><h3 class="programme-name">Educational Awareness</h3><p>Career seminars and school visits that put real guidance in front of students who have never been offered any.</p></span>
+              <span class="programme-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="programme-row" href="programmes.html#scholarships" data-programme="scholarships">
+              <span class="programme-num">02</span>
+              <span><h3 class="programme-name">Scholarships</h3><p>University scholarships and excellence awards that turn academic effort into opportunity.</p></span>
+              <span class="programme-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="programme-row" href="programmes.html#support" data-programme="support">
+              <span class="programme-num">03</span>
+              <span><h3 class="programme-name">Educational Support</h3><p>Books, writing materials, and computers placed directly into the schools that need them most.</p></span>
+              <span class="programme-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="programme-row" href="programmes.html#experiential" data-programme="experiential">
+              <span class="programme-num">04</span>
+              <span><h3 class="programme-name">Experiential Learning</h3><p>Excursions that take learning beyond the classroom — history, culture, and the wider world firsthand.</p></span>
+              <span class="programme-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="programme-row" href="programmes.html#leadership" data-programme="leadership">
+              <span class="programme-num">05</span>
+              <span><h3 class="programme-name">Leadership &amp; Community</h3><p>Mentorship, sports, and volunteering that build the next generation of community builders.</p></span>
+              <span class="programme-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+        <figure class="programmes-figure" style="margin:0; position: sticky; top: calc(var(--nav-height-compact) + var(--space-6));">
+          <div class="photo photo--tall"><picture>
+            <source type="image/avif" srcset="images/programmes-outreach-560.avif 560w, images/programmes-outreach-1120.avif 1120w" sizes="(max-width: 768px) 90vw, 40vw">
+            <source type="image/webp" srcset="images/programmes-outreach-560.webp 560w, images/programmes-outreach-1120.webp 1120w" sizes="(max-width: 768px) 90vw, 40vw">
+            <img src="images/programmes-outreach-560.jpg" srcset="images/programmes-outreach-560.jpg 560w, images/programmes-outreach-1120.jpg 1120w" sizes="(max-width: 768px) 90vw, 40vw" alt="A Foundation volunteer teaches a classroom of pupils during a Career Choice outreach, with learning materials stacked on the desks." width="960" height="1280" loading="lazy" decoding="async"></picture><span class="photo-note">Outreach · Classroom</span></div>
+          <figcaption class="photo-caption">The three-shot grammar begins here: arrival.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="section gallery" data-theme="dark" id="gallery">
+    <div class="container container--xl">
+      <div class="section-header">
+        <span class="eyebrow">From the field</span>
+        <h2 class="h2">The archive, opening</h2>
+        <p class="lede">Years of documented outreach — every album told in the same grammar: arrival, exchange, detail.</p>
+      </div>
+      <div class="gallery-mosaic">
+        <div class="photo g-a"><span class="photo-note">Wide · arrival · 16:9</span></div>
+        <div class="photo g-b"><span class="photo-note">Medium · exchange · 4:3</span></div>
+        <div class="photo g-c"><span class="photo-note">Close · detail</span></div>
+        <div class="photo g-d"><span class="photo-note">Close · detail</span></div>
+        <div class="photo g-e"><span class="photo-note">Wide · community</span></div>
+      </div>
+      <div class="gallery-foot">
+        <span class="caption">Photography arrives in Sprint 5, graded Dusk on Water.</span>
+        <a class="btn btn--ghost" href="media.html">Open the full gallery</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section cta" data-theme="light" id="cta">
+    <div class="container container--xl">
+      <div class="cta-panel">
+        <div>
+          <span class="eyebrow" style="color: var(--current);">Join the current</span>
+          <h2 class="cta-title">The river doesn't stop. <em>Neither do we.</em></h2>
+          <p>Partner with the Foundation, volunteer on an outreach, or help carry the next programme further downstream than the last.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary btn--lg" href="donate.html">Support the work</a>
+            <a class="btn btn--ghost" href="partners.html">Become a partner</a>
+          </div>
+        </div>
+        <div class="cta-side">
+          <div class="photo photo--port"><picture>
+            <source type="image/avif" srcset="images/cta-river-560.avif 560w, images/cta-river-1120.avif 1120w" sizes="(max-width: 768px) 90vw, 34vw">
+            <source type="image/webp" srcset="images/cta-river-560.webp 560w, images/cta-river-1120.webp 1120w" sizes="(max-width: 768px) 90vw, 34vw">
+            <img src="images/cta-river-560.jpg" srcset="images/cta-river-560.jpg 560w, images/cta-river-1120.jpg 1120w" sizes="(max-width: 768px) 90vw, 34vw" alt="Foundation facilitators travel by boat along a Niger Delta river to reach a riverine community for an outreach." width="880" height="1100" loading="lazy" decoding="async"></picture><span class="photo-note">Niger Delta · Outreach · by water</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" data-theme="dark">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="nav-brand" href="#main"><img class="nav-brand-logo" src="images/logo-light.png" alt="Dubri Timiyan Foundation" width="339" height="83"></a>
+        <p>Advancing quality education across the riverine communities of the Niger Delta — impacting society differently.</p>
+      </div>
+      <div>
+        <h4 class="footer-heading">Explore</h4>
+        <ul class="footer-links">
+          <li><a href="programmes.html">Programmes</a></li>
+          <li><a href="impact.html">Impact</a></li>
+          <li><a href="stories.html">Stories</a></li>
+          <li><a href="media.html">Media</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Foundation</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="founder.html">The Founder</a></li>
+          <li><a href="partners.html">Partners</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Stay close to the river</h4>
+        <p class="small" style="color: var(--foam-soft); margin: 0;">Occasional updates from the field. No noise.</p>
+        <form class="footer-form" onsubmit="return false;">
+          <label class="visually-hidden" for="footer-email">Email address</label>
+          <input class="input" id="footer-email" type="email" placeholder="Email address" autocomplete="email">
+          <button class="btn btn--primary" type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    <hr class="river-line" style="margin: 0 0 var(--space-5);">
+    <div class="footer-bottom">
+      <span>© 2026 Dubri Timiyan Foundation</span>
+      <span>Site by <a class="river-link" href="#main">201 Web Services</a></span>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<script src="shell.js"></script>
+<script src="dtf-data.js"></script>
+<script src="render.js"></script>
+<script src="render-pages.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>

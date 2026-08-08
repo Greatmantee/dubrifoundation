@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System — Dubri Timiyan Foundation</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="design-system.css">
+<style>
+  /* Style-guide chrome only — not part of the system */
+  .sg-swatch { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--line); }
+  .sg-swatch-color { height: 88px; }
+  .sg-swatch-meta { padding: var(--space-3); background: var(--paper); }
+  .sg-swatch-meta strong { display: block; font-size: var(--text-small); }
+  .sg-swatch-meta code { font-family: var(--font-data); font-size: var(--text-caption); color: var(--ink-faint); }
+  .sg-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+  .sg-block { margin-bottom: var(--space-9); }
+  .sg-space-demo { display: flex; align-items: flex-end; gap: var(--space-3); flex-wrap: wrap; }
+  .sg-space-bar { background: var(--brass); border-radius: var(--radius-xs) var(--radius-xs) 0 0; width: 40px; }
+  .sg-space-bar span { display: block; text-align: center; font-family: var(--font-data); font-size: 10px; color: var(--ink-faint); transform: translateY(-18px); }
+  .sg-grid-demo > div { background: rgba(20,66,74,0.10); border: 1px dashed var(--river); border-radius: var(--radius-xs); padding: var(--space-2); text-align: center; font-family: var(--font-data); font-size: var(--text-caption); color: var(--river); }
+  .sg-radius-demo { width: 96px; height: 96px; background: var(--river); }
+  .sg-shadow-demo { width: 140px; height: 96px; background: var(--paper); border-radius: var(--radius-md); display:flex; align-items:center; justify-content:center; font-family: var(--font-data); font-size: var(--text-caption); color: var(--ink-faint); }
+  table.sg-table { border-collapse: collapse; width: 100%; font-size: var(--text-small); }
+  table.sg-table th, table.sg-table td { text-align: left; padding: var(--space-3); border-bottom: 1px solid var(--line); }
+  table.sg-table th { font-family: var(--font-data); font-size: var(--text-caption); text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--ink-faint); }
+  table.sg-table code { font-family: var(--font-data); font-size: var(--text-caption); }
+</style>
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- ============ COVER ============ -->
+<header class="section section--dark">
+  <div class="container">
+    <span class="eyebrow">Design System · v1.0 · Sprint 1</span>
+    <h1 class="display-xl">The River System</h1>
+    <p class="body-lg text-soft" style="max-width: 40rem;">Every token and component the Dubri Timiyan Foundation platform will be built from. No page content lives here — these are the bricks, not the house.</p>
+    <hr class="river-line" style="max-width: 320px; margin-left: 0;">
+    <div class="sg-row">
+      <span class="river-dot drift" aria-hidden="true"></span>
+      <span class="river-dot drift" style="animation-delay: .6s" aria-hidden="true"></span>
+      <span class="river-dot river-dot--brass drift" style="animation-delay: 1.2s" aria-hidden="true"></span>
+      <span class="caption">One light, one school — the motif the whole system flows from.</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 1. COLOR ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">01 · Color</span>
+      <h2 class="h2">Drawn from the Delta</h2>
+      <p class="lede">River water at dusk, brass light on the surface, mangrove, riverbank sand. All text pairings meet WCAG AA.</p>
+    </div>
+
+    <div class="grid sg-block">
+      <div class="col-3 sg-swatch"><div class="sg-swatch-color" style="background:var(--river-deep)"></div><div class="sg-swatch-meta"><strong>River Deep</strong><code>--river-deep · #0C2B30</code></div></div>
+      <div class="col-3 sg-swatch"><div class="sg-swatch-color" style="background:var(--river)"></div><div class="sg-swatch-meta"><strong>River</strong><code>--river · #14424A</code></div></div>
+      <div class="col-3 sg-swatch"><div class="sg-swatch-color" style="background:var(--mangrove)"></div><div class="sg-swatch-meta"><strong>Mangrove</strong><code>--mangrove · #2E5E4E</code></div></div>
+      <div class="col-3 sg-swatch"><div class="sg-swatch-color" style="background:var(--brass)"></div><div class="sg-swatch-meta"><strong>Brass</strong><code>--brass · #D9A441</code></div></div>
+      <div class="col-3 sg-swatch"><div class="sg-swatch-color" style="background:var(--current)"></div><div class="sg-swatch-meta"><strong>Current</strong><code>--current · #5FD4C4</code></div></div>
+      <div class="col-3 sg-swatch"><div class="sg-swatch-color" style="background:var(--sand)"></div><div class="sg-swatch-meta"><strong>Sand</strong><code>--sand · #F6F1E7</code></div></div>
+      <div class="col-3 sg-swatch"><div class="sg-swatch-color" style="background:var(--ink)"></div><div class="sg-swatch-meta"><strong>Ink</strong><code>--ink · #132226</code></div></div>
+      <div class="col-3 sg-swatch"><div class="sg-swatch-color" style="background:var(--grad-current)"></div><div class="sg-swatch-meta"><strong>Current Gradient</strong><code>--grad-current</code></div></div>
+    </div>
+
+    <table class="sg-table">
+      <tr><th>Role</th><th>Token</th><th>Contrast on background</th></tr>
+      <tr><td>Body text on Sand</td><td><code>--ink</code></td><td>13.9 : 1 — AAA</td></tr>
+      <tr><td>Secondary text on Sand</td><td><code>--ink-soft</code></td><td>7.2 : 1 — AAA</td></tr>
+      <tr><td>Captions on Sand</td><td><code>--ink-faint</code></td><td>4.9 : 1 — AA</td></tr>
+      <tr><td>Body text on River Deep</td><td><code>--foam</code></td><td>14.6 : 1 — AAA</td></tr>
+      <tr><td>Brass button label</td><td><code>--river-deep</code> on <code>--brass</code></td><td>6.8 : 1 — AA (large & normal)</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 2. TYPOGRAPHY ============ -->
+<section class="section section--sand-deep">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">02 · Typography</span>
+      <h2 class="h2">Three voices</h2>
+      <p class="lede">Fraunces speaks. Archivo explains. IBM Plex Mono counts.</p>
+    </div>
+
+    <p class="display-xxl">Display XXL</p>
+    <p class="display-xl">Display XL</p>
+    <p class="h1">Heading One</p>
+    <p class="h2">Heading Two</p>
+    <p class="h3">Heading Three</p>
+    <p class="h4">Heading Four</p>
+    <p class="body-lg">Body Large — for ledes and standfirst paragraphs that carry the reader into a section.</p>
+    <p class="body">Body — the workhorse. Archivo at 16px, line-height 1.65, built for long comfortable reading on any screen.</p>
+    <p class="small text-soft">Small — supporting detail, card descriptions, metadata.</p>
+    <p class="caption">Caption — photo credits, fine print, table labels.</p>
+    <hr class="river-line">
+    <figure style="margin:0; max-width: 44rem;">
+      <blockquote class="quote">"A quote style set in Fraunces italic, wide enough to breathe, reserved for words worth remembering."
+        <span class="quote-attribution">— Attribution, set in Plex Mono</span>
+      </blockquote>
+    </figure>
+    <div class="sg-row" style="margin-top: var(--space-6);">
+      <span class="eyebrow" style="margin:0">Eyebrow / Navigation label</span>
+      <span class="data-figure h3" style="margin:0">0123456789</span>
+      <span class="caption">tabular numerals for counters</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. SPACING / LAYOUT ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">03 · Spacing & layout</span>
+      <h2 class="h2">The 8px grid</h2>
+    </div>
+
+    <div class="sg-space-demo sg-block" aria-label="Spacing scale">
+      <div class="sg-space-bar" style="height:4px"><span>4</span></div>
+      <div class="sg-space-bar" style="height:8px"><span>8</span></div>
+      <div class="sg-space-bar" style="height:12px"><span>12</span></div>
+      <div class="sg-space-bar" style="height:16px"><span>16</span></div>
+      <div class="sg-space-bar" style="height:24px"><span>24</span></div>
+      <div class="sg-space-bar" style="height:32px"><span>32</span></div>
+      <div class="sg-space-bar" style="height:40px"><span>40</span></div>
+      <div class="sg-space-bar" style="height:48px"><span>48</span></div>
+      <div class="sg-space-bar" style="height:64px"><span>64</span></div>
+      <div class="sg-space-bar" style="height:80px"><span>80</span></div>
+      <div class="sg-space-bar" style="height:96px"><span>96</span></div>
+      <div class="sg-space-bar" style="height:128px"><span>128</span></div>
+    </div>
+
+    <h3 class="h4">12-column grid</h3>
+    <div class="grid sg-grid-demo sg-block">
+      <div class="col-12">col-12</div>
+      <div class="col-6">col-6</div><div class="col-6">col-6</div>
+      <div class="col-4">col-4</div><div class="col-4">col-4</div><div class="col-4">col-4</div>
+      <div class="col-3">col-3</div><div class="col-3">col-3</div><div class="col-3">col-3</div><div class="col-3">col-3</div>
+      <div class="col-8">col-8</div><div class="col-4">col-4</div>
+    </div>
+
+    <table class="sg-table">
+      <tr><th>Container</th><th>Max width</th><th>Breakpoints</th></tr>
+      <tr><td><code>.container--xs</code></td><td>576px</td><td rowspan="5" style="vertical-align:top">480 · 768 · 1024 · 1280 · 1536<br><span class="caption">col-3/4 → span 6 at ≤1024 · everything stacks at ≤768</span></td></tr>
+      <tr><td><code>.container--sm</code></td><td>768px</td></tr>
+      <tr><td><code>.container--md</code></td><td>1024px</td></tr>
+      <tr><td><code>.container</code> (default)</td><td>1200px</td></tr>
+      <tr><td><code>.container--xl</code></td><td>1400px</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 4. RADIUS & ELEVATION ============ -->
+<section class="section section--sand-deep">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">04 · Surface</span>
+      <h2 class="h2">Radius, elevation, blur</h2>
+    </div>
+    <div class="sg-row sg-block">
+      <div class="sg-radius-demo" style="border-radius:var(--radius-xs)"></div>
+      <div class="sg-radius-demo" style="border-radius:var(--radius-sm)"></div>
+      <div class="sg-radius-demo" style="border-radius:var(--radius-md)"></div>
+      <div class="sg-radius-demo" style="border-radius:var(--radius-lg)"></div>
+      <div class="sg-radius-demo" style="border-radius:var(--radius-xl)"></div>
+      <div class="sg-radius-demo" style="border-radius:var(--radius-pill)"></div>
+    </div>
+    <p class="caption sg-block">4 · 8 · 14 · 22 · 32 · pill</p>
+    <div class="sg-row">
+      <div class="sg-shadow-demo" style="box-shadow:var(--shadow-xs)">xs</div>
+      <div class="sg-shadow-demo" style="box-shadow:var(--shadow-sm)">sm</div>
+      <div class="sg-shadow-demo" style="box-shadow:var(--shadow-md)">md</div>
+      <div class="sg-shadow-demo" style="box-shadow:var(--shadow-lg)">lg</div>
+      <div class="sg-shadow-demo" style="box-shadow:var(--shadow-xl)">xl</div>
+      <div class="sg-shadow-demo" style="background:var(--river-deep); color:var(--current); box-shadow:var(--glow-current)">glow</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. BUTTONS, BADGES, TAGS ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">05 · Actions & labels</span>
+      <h2 class="h2">Buttons, badges, tags</h2>
+    </div>
+    <div class="sg-row sg-block">
+      <button class="btn btn--primary">Primary action</button>
+      <button class="btn btn--secondary">Secondary action</button>
+      <button class="btn btn--ghost">Ghost action</button>
+      <button class="btn btn--primary btn--lg">Large</button>
+      <button class="btn btn--secondary btn--sm">Small</button>
+    </div>
+    <div class="sg-row sg-block">
+      <span class="badge">Neutral</span>
+      <span class="badge badge--brass">Featured</span>
+      <span class="badge badge--river">Programme</span>
+      <span class="badge badge--current"><span class="river-dot" style="width:6px;height:6px"></span> Live</span>
+      <span class="badge badge--success">Verified</span>
+    </div>
+    <div class="sg-row">
+      <span class="tag">Tag one</span>
+      <span class="tag">Tag two</span>
+      <span class="tag">Tag three</span>
+      <a class="river-link h4" href="#" style="margin-left: var(--space-4)">A river link — hover me</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. CARDS ============ -->
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">06 · Cards</span>
+      <h2 class="h2">Seven card species</h2>
+      <p class="lede">Statistic, program, gallery, timeline, quote, partner, story — one shared base, one shared motion language.</p>
+    </div>
+
+    <div class="grid sg-block">
+      <div class="col-4 card card--stat card--hover reveal">
+        <div class="stat-value data-figure counter">0<span class="stat-suffix">+</span></div>
+        <div class="stat-label">Statistic label</div>
+      </div>
+      <div class="col-4 card card--stat card--hover reveal">
+        <div class="stat-value data-figure counter">00</div>
+        <div class="stat-label">Statistic label</div>
+      </div>
+      <div class="col-4 card card--stat card--hover reveal">
+        <div class="stat-value data-figure counter">000</div>
+        <div class="stat-label">Statistic label</div>
+      </div>
+    </div>
+
+    <div class="grid sg-block">
+      <div class="col-4 card card--program card--hover">
+        <span class="program-index">PILLAR / 00</span>
+        <h3 class="program-title">Program card title</h3>
+        <p class="program-desc">A short placeholder description. Real programme copy arrives in Sprint 5 — this card only proves the pattern.</p>
+        <a class="program-link" href="#">Explore</a>
+      </div>
+      <div class="col-4 card card--gallery">
+        <div class="gallery-media"></div>
+        <div class="gallery-caption"><span>Gallery caption</span><span class="badge badge--brass">Album</span></div>
+      </div>
+      <div class="col-4 card card--story card--hover">
+        <div class="story-media"></div>
+        <div class="story-body">
+          <h3 class="story-title">Story card title</h3>
+          <p class="story-excerpt">Excerpt placeholder — two lines that invite the reader in without giving everything away.</p>
+          <div class="story-meta"><span>DATE</span><span>·</span><span>LOCATION</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="col-6">
+        <div class="timeline">
+          <div class="card card--timeline">
+            <span class="timeline-date">Year · Milestone</span>
+            <h4 class="timeline-title">Timeline card</h4>
+            <p>Each entry is a brass light on the river spine flowing beside it.</p>
+          </div>
+          <div class="card card--timeline">
+            <span class="timeline-date">Year · Milestone</span>
+            <h4 class="timeline-title">Second entry</h4>
+            <p>The spine animates downstream — the same motion as the river-line divider.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="card card--quote sg-block">
+          <blockquote class="quote" style="font-size: var(--text-h3);">Quote card — a dark pool for words that deserve stillness.
+            <span class="quote-attribution">— Attribution</span>
+          </blockquote>
+        </div>
+        <div class="grid" style="gap: var(--space-4);">
+          <div class="col-6 card card--partner"><span class="h4" style="margin:0; color: var(--ink-soft);">PARTNER</span></div>
+          <div class="col-6 card card--partner"><span class="h4" style="margin:0; color: var(--ink-soft);">PARTNER</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. INPUTS & ICON WRAP ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">07 · Forms & icons</span>
+      <h2 class="h2">Inputs and icon wrappers</h2>
+    </div>
+    <div class="grid">
+      <div class="col-6">
+        <div class="field sg-block">
+          <label class="field-label" for="sg-name">Field label</label>
+          <input class="input" id="sg-name" type="text" placeholder="Placeholder text">
+          <span class="field-hint">A hint that helps, set in caption size.</span>
+        </div>
+        <div class="field sg-block">
+          <label class="field-label" for="sg-msg">Textarea</label>
+          <textarea class="textarea" id="sg-msg" placeholder="Focus me to see the current-glow focus ring"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="sg-err">Error state</label>
+          <input class="input input--error" id="sg-err" type="email" value="not-an-email" aria-invalid="true" aria-describedby="sg-err-msg">
+          <span class="field-error" id="sg-err-msg">Enter a valid email address.</span>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="sg-row">
+          <span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg></span>
+          <span class="icon-wrap icon-wrap--brass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/></svg></span>
+          <span class="icon-wrap icon-wrap--glow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12c3-4 6 4 9 0s6 4 9 0"/></svg></span>
+        </div>
+        <p class="small text-soft" style="margin-top: var(--space-5); max-width: 28rem;">Neutral, brass, and glow variants. The glow variant is reserved for river-adjacent UI — map markers, live counters, the intro sequence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. MOTION ============ -->
+<section class="section section--sand-deep">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">08 · Motion</span>
+      <h2 class="h2">Animation tokens</h2>
+      <p class="lede">Reveals below trigger as you scroll. Full choreography ships in Sprint 4 — these are the primitives it will be built from.</p>
+    </div>
+    <div class="grid stagger sg-block">
+      <div class="col-3 card reveal" style="--i:0"><p class="h4" style="margin:0">reveal</p><p class="caption">rise + fade</p></div>
+      <div class="col-3 card reveal reveal--left" style="--i:1"><p class="h4" style="margin:0">reveal--left</p><p class="caption">from left</p></div>
+      <div class="col-3 card reveal reveal--right" style="--i:2"><p class="h4" style="margin:0">reveal--right</p><p class="caption">from right</p></div>
+      <div class="col-3 card reveal reveal--scale" style="--i:3"><p class="h4" style="margin:0">reveal--scale</p><p class="caption">settle in</p></div>
+    </div>
+    <table class="sg-table">
+      <tr><th>Token</th><th>Value</th><th>Use</th></tr>
+      <tr><td><code>--dur-instant</code></td><td>120ms</td><td>press feedback</td></tr>
+      <tr><td><code>--dur-fast</code></td><td>200ms</td><td>hovers, links</td></tr>
+      <tr><td><code>--dur-base</code></td><td>320ms</td><td>cards, standard transitions</td></tr>
+      <tr><td><code>--dur-slow</code></td><td>560ms</td><td>media, large surfaces</td></tr>
+      <tr><td><code>--dur-reveal</code></td><td>800ms</td><td>scroll reveals</td></tr>
+      <tr><td><code>--dur-river</code></td><td>1400ms</td><td>intro orchestration beats</td></tr>
+      <tr><td><code>--ease-out</code> / <code>--ease-spring</code> / <code>--ease-drift</code></td><td colspan="2">exits · playful pops · water-like drift</td></tr>
+      <tr><td><code>--stagger-step</code></td><td>90ms</td><td>children of <code>.stagger</code> via <code>--i</code></td></tr>
+    </table>
+    <p class="caption" style="margin-top: var(--space-4);">All motion collapses to instant under <code>prefers-reduced-motion</code>. Reveals default to visible; parallax disables.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="section--tight section--dark section">
+  <div class="container">
+    <hr class="river-line" style="margin-top:0">
+    <p class="caption" style="color: var(--foam-soft);">Dubri Timiyan Foundation — Design System v1.0 · Sprint 1 of 6 · Built by 201 Web Services</p>
+  </div>
+</footer>
+
+<script>
+// Minimal demo driver for the style guide only.
+// The full motion engine (parallax, counters, orchestration) ships in Sprint 4.
+(function () {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reveals = document.querySelectorAll('.reveal');
+  if (reduced || !('IntersectionObserver' in window)) {
+    reveals.forEach(el => el.classList.add('is-visible'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.2 });
+    reveals.forEach(el => io.observe(el));
+  }
+
+  // Counter demo: counts placeholder digits up once visible
+  const counters = document.querySelectorAll('.counter');
+  const countUp = (el) => {
+    const target = el.textContent.replace(/\D/g, '') || '0';
+    const suffix = el.querySelector('.stat-suffix');
+    const suffixText = suffix ? suffix.textContent : '';
+    const end = parseInt(target || '0', 10);
+    if (reduced || end === 0) return;
+    const dur = 1200; const t0 = performance.now();
+    const step = (t) => {
+      const p = Math.min((t - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.innerHTML = Math.round(end * eased) + (suffixText ? '<span class="stat-suffix">' + suffixText + '</span>' : '');
+      if (p < 1) requestAnimationFrame(step);
+      else el.classList.add('is-counting');
+    };
+    requestAnimationFrame(step);
+  };
+  if ('IntersectionObserver' in window) {
+    const cio = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    counters.forEach(el => cio.observe(el));
+  }
+})();
+</script>
+</body>
+</html>

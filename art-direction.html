@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Art Direction — Dubri Timiyan Foundation</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="design-system.css">
+<style>
+/* ============================================================
+   ART DIRECTION DOC — page chrome only.
+   The design system (Sprint 1) is FROZEN and imported above.
+   Everything here documents and demonstrates; nothing overrides.
+   ============================================================ */
+.ad-block { margin-bottom: var(--space-9); }
+.ad-note {
+  border-left: 3px solid var(--brass);
+  background: var(--paper);
+  padding: var(--space-4) var(--space-5);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+.section--dark .ad-note { background: rgba(255,255,255,0.05); color: var(--foam-soft); }
+
+/* Do / Don't */
+.ad-rule { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--line); background: var(--paper); }
+.ad-rule-head { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); font-family: var(--font-data); font-size: var(--text-caption); font-weight: 600; letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+.ad-rule--do .ad-rule-head { color: var(--success); background: rgba(46,125,91,0.10); }
+.ad-rule--dont .ad-rule-head { color: var(--danger); background: rgba(181,66,51,0.08); }
+.ad-rule ul { margin: 0; padding: var(--space-4) var(--space-4) var(--space-4) var(--space-6); font-size: var(--text-small); color: var(--ink-soft); }
+.ad-rule li { margin-bottom: var(--space-2); }
+
+/* Simulated photography frames (placeholders until Sprint 5) */
+.ad-photo {
+  position: relative; overflow: hidden;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 90% at 20% 15%, rgba(240,190,90,0.55) 0%, transparent 45%),
+    radial-gradient(100% 100% at 80% 90%, rgba(20,66,74,0.9) 0%, transparent 60%),
+    linear-gradient(155deg, #7FA8A0 0%, #35625F 45%, #14424A 100%);
+}
+.ad-photo-label {
+  position: absolute; left: var(--space-4); bottom: var(--space-4);
+  font-family: var(--font-data); font-size: var(--text-caption);
+  color: var(--foam); letter-spacing: var(--tracking-caps); text-transform: uppercase;
+  background: rgba(12,43,48,0.55); padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill); backdrop-filter: blur(var(--blur-sm));
+}
+
+/* Grade demonstration filters */
+.grade-raw      { filter: none; }
+.grade-dusk     { filter: contrast(1.06) saturate(0.92) sepia(0.10) hue-rotate(-6deg) brightness(1.02); }
+.grade-over     { filter: contrast(1.45) saturate(1.6); }
+.ad-grain::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.05; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.ad-vignette::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 120px rgba(12,43,48,0.35);
+}
+
+/* Overlay scrims */
+.scrim-25::after, .scrim-50::after, .scrim-75::after, .scrim-brass::after {
+  content: ''; position: absolute; inset: 0;
+}
+.scrim-25::after  { background: linear-gradient(180deg, transparent 30%, rgba(12,43,48,0.25)); }
+.scrim-50::after  { background: linear-gradient(180deg, transparent 15%, rgba(12,43,48,0.55)); }
+.scrim-75::after  { background: rgba(12,43,48,0.75); }
+.scrim-brass::after { background: linear-gradient(160deg, rgba(217,164,65,0.28), rgba(12,43,48,0.55)); }
+.ad-photo .scrim-text { position: absolute; inset: 0; z-index: 1; display:flex; align-items:flex-end; padding: var(--space-4); color: var(--foam); font-size: var(--text-small); }
+
+/* Shape language demos */
+.mask-stone   { clip-path: ellipse(48% 44% at 50% 50%); border-radius: 0; }
+.mask-meander { border-radius: 58% 42% 55% 45% / 48% 55% 45% 52%; }
+.mask-arch    { border-radius: var(--radius-pill) var(--radius-pill) var(--radius-lg) var(--radius-lg); }
+
+/* Background pattern demos */
+.bg-contours {
+  background-color: var(--sand);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='200' viewBox='0 0 260 200'%3E%3Cg fill='none' stroke='%2314424A' stroke-opacity='0.10' stroke-width='1.5'%3E%3Cpath d='M-10 40 C 60 10, 120 70, 190 40 S 280 60, 300 30'/%3E%3Cpath d='M-10 90 C 60 60, 120 120, 190 90 S 280 110, 300 80'/%3E%3Cpath d='M-10 140 C 60 110, 120 170, 190 140 S 280 160, 300 130'/%3E%3Cpath d='M-10 190 C 60 160, 120 220, 190 190 S 280 210, 300 180'/%3E%3C/g%3E%3C/svg%3E");
+}
+.bg-settlements {
+  background-color: var(--river-deep);
+  background-image: radial-gradient(rgba(95,212,196,0.35) 1.2px, transparent 1.6px);
+  background-size: 34px 34px;
+}
+.bg-ripple {
+  background-color: var(--sand-deep);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%232E5E4E' stroke-opacity='0.10'%3E%3Ccircle cx='110' cy='110' r='30'/%3E%3Ccircle cx='110' cy='110' r='60'/%3E%3Ccircle cx='110' cy='110' r='90'/%3E%3C/g%3E%3C/svg%3E");
+}
+.bg-sandpaper {
+  background-color: var(--sand);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.48 0 0 0 0 0.36 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+.ad-bg-demo { height: 150px; border-radius: var(--radius-md); border: 1px solid var(--line); position: relative; }
+.ad-bg-demo .caption { position: absolute; left: var(--space-3); bottom: var(--space-2); }
+
+/* Icon grid demo */
+.ad-icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--space-4); }
+.ad-icon-cell { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-4); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.ad-icon-cell svg { width: 26px; height: 26px; stroke: var(--river); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ad-icon-cell .caption { text-align: center; }
+
+/* Journey indicator demo */
+.journey { position: relative; height: 96px; }
+.journey svg { width: 100%; height: 100%; }
+
+/* Motion principle cards */
+.motion-word {
+  font-family: var(--font-display); font-size: var(--text-h3); font-weight: 600; margin: 0 0 var(--space-2);
+  display: flex; align-items: center; gap: var(--space-3);
+}
+
+/* Emotion mapping */
+.emotion-row { display: grid; grid-template-columns: 140px 1fr; gap: var(--space-4); padding: var(--space-5) 0; border-bottom: 1px solid var(--line); align-items: start; }
+.section--dark .emotion-row { border-color: rgba(242,247,245,0.12); }
+.emotion-name { font-family: var(--font-display); font-size: var(--text-h4); font-weight: 600; color: var(--brass); }
+@media (max-width: 768px) { .emotion-row { grid-template-columns: 1fr; gap: var(--space-2); } }
+
+/* Section divider demo */
+.divider-demo { display: block; width: 100%; height: auto; }
+</style>
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- ============ COVER ============ -->
+<header class="section section--dark">
+  <div class="container">
+    <span class="eyebrow">Art Direction · v1.0 · Sprint 1.5</span>
+    <h1 class="display-xl">The Visual DNA</h1>
+    <p class="body-lg text-soft" style="max-width: 42rem;">The River System defined the bricks. This document defines the eye — how every photograph, texture, shape, icon, and moment of motion must look and feel across the entire platform. Nothing ships that doesn't pass through these rules.</p>
+    <hr class="river-line" style="max-width: 320px; margin-left: 0;">
+    <p class="caption" style="color: var(--foam-soft);">Built on the frozen Sprint 1 system. No tokens are modified here — only interpreted.</p>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 01 PHOTOGRAPHY ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">01 · Photography direction</span>
+      <h2 class="h2">Documentary, never staged</h2>
+      <p class="lede">The Foundation's proof is real. The camera's job is to witness, not to decorate. Every image should feel like the viewer stepped into the moment one second after it began.</p>
+    </div>
+
+    <div class="grid ad-block">
+      <div class="col-4">
+        <div class="ad-photo ad-grain img-frame--tall" style="aspect-ratio: 3/4;"><span class="ad-photo-label">Classroom</span></div>
+        <h3 class="h4" style="margin-top: var(--space-4);">Classroom photography</h3>
+        <p class="small text-soft">Shoot toward natural window light, at student eye level, mid-lesson. Hands raised, pens moving, faces engaged with the lesson — never turned to the lens. If pupils pose, wait; the real frame arrives thirty seconds later.</p>
+      </div>
+      <div class="col-4">
+        <div class="ad-photo ad-grain" style="aspect-ratio: 3/4;"><span class="ad-photo-label">Outreach</span></div>
+        <h3 class="h4" style="margin-top: var(--space-4);">Community outreach</h3>
+        <p class="small text-soft">Every outreach is told in three shots: <strong>wide</strong> (the boat arriving, the school compound), <strong>medium</strong> (facilitator among students), <strong>close</strong> (a hand receiving a book). Publish them together, in that order. Arrival → exchange → detail is the visual grammar of the whole site.</p>
+      </div>
+      <div class="col-4">
+        <div class="ad-photo ad-grain" style="aspect-ratio: 3/4;"><span class="ad-photo-label">Founder</span></div>
+        <h3 class="h4" style="margin-top: var(--space-4);">Founder photography</h3>
+        <p class="small text-soft">Comrade Timiyan is photographed <em>among</em>, never <em>above</em>. In the field, listening, mid-conversation, same eye level as students. One formal portrait exists for press; everywhere else he appears as the reports describe him — working. No podium shots as hero images.</p>
+      </div>
+    </div>
+
+    <div class="grid ad-block">
+      <div class="col-6">
+        <h3 class="h4">Portrait rules</h3>
+        <ul class="small text-soft" style="padding-left: var(--space-5); margin: 0;">
+          <li>Ratio 4:5. Eyes on the upper third, always tack sharp.</li>
+          <li>Soft directional daylight — window, doorway, open shade. Never on-camera flash.</li>
+          <li>Background is the subject's real environment, softly defocused. No studio backdrops, no walls of nowhere.</li>
+          <li>Minors are photographed in groups or activity by default; individual portraits only with documented guardian consent, and never paired with full names on the site.</li>
+        </ul>
+      </div>
+      <div class="col-6">
+        <h3 class="h4">Landscape &amp; drone rules</h3>
+        <ul class="small text-soft" style="padding-left: var(--space-5); margin: 0;">
+          <li>The river is the leading line. Compose so water enters a corner and carries the eye to the subject — a school roof, a jetty, a boat.</li>
+          <li>Horizon on a third, never centered. Golden hour or overcast; hard midday sun is rejected.</li>
+          <li>Drone flies <em>along</em> the river, not just over it — the reveal of scale should follow the water's path, echoing the intro sequence.</li>
+          <li>Altitude discipline: high enough to show the delta's shape, low enough that communities remain human, not abstract.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="col-6 ad-rule ad-rule--do">
+        <div class="ad-rule-head">✓ &nbsp;Do</div>
+        <ul>
+          <li>Natural light, real moments, real materials — chalk, exercise books, paddles, brass, water.</li>
+          <li>Close-up storytelling: hands, textures, objects that carry the story when faces can't be shown.</li>
+          <li>Consistent eye level with the subject — the camera is a guest, not an inspector.</li>
+          <li>Caption every image with place and programme (Plex Mono caption style).</li>
+        </ul>
+      </div>
+      <div class="col-6 ad-rule ad-rule--dont">
+        <div class="ad-rule-head">✕ &nbsp;Don't</div>
+        <ul>
+          <li>No stock photography. Ever. A gap in the archive is filled with texture or illustration, never a stranger's classroom.</li>
+          <li>No pity framing — no downcast lone children, no "before" misery shots. The lens finds dignity and momentum.</li>
+          <li>No heavy HDR, no beauty filters, no AI-generated "photos" of people or places.</li>
+          <li>No cheque-presentation lineups as hero imagery; they may live small inside news posts only.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 IMAGE TREATMENT ============ -->
+<section class="section section--sand-deep">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">02 · Image treatment</span>
+      <h2 class="h2">One grade: “Dusk on Water”</h2>
+      <p class="lede">Photos arrive from many phones and cameras. One grade makes them one archive. The recipe is codified below as CSS — the same values become the Lightroom/CapCut preset for source files.</p>
+    </div>
+
+    <div class="grid ad-block">
+      <div class="col-4">
+        <div class="ad-photo grade-raw" style="aspect-ratio: 4/3;"><span class="ad-photo-label">Raw</span></div>
+        <p class="caption" style="margin-top: var(--space-2);">As shot — inconsistent, cool, flat.</p>
+      </div>
+      <div class="col-4">
+        <div class="ad-photo grade-dusk ad-grain ad-vignette" style="aspect-ratio: 4/3;"><span class="ad-photo-label">Dusk on Water ✓</span></div>
+        <p class="caption" style="margin-top: var(--space-2);">The house grade. Warm mids, teal shadows, protected highlights.</p>
+      </div>
+      <div class="col-4">
+        <div class="ad-photo grade-over" style="aspect-ratio: 4/3;"><span class="ad-photo-label">Rejected</span></div>
+        <p class="caption" style="margin-top: var(--space-2);">Over-processed — crushed, oversaturated, "NGO brochure."</p>
+      </div>
+    </div>
+
+    <div class="grid ad-block">
+      <div class="col-6">
+        <h3 class="h4">The recipe</h3>
+        <ul class="small text-soft" style="padding-left: var(--space-5); margin: 0;">
+          <li><strong>Shadows</strong> lean toward River Deep — never pure black. Lift blacks ~5%.</li>
+          <li><strong>Highlights</strong> protected and warm; skies recover toward sand, not white.</li>
+          <li><strong>Contrast</strong> +6%, <strong>saturation</strong> −8%: honest, not muted.</li>
+          <li><strong>Warmth</strong> nudged toward brass in the midtones (+10 sepia, −6° hue).</li>
+          <li><strong>Grain</strong> 4–5% film grain, overlay blend — unifies mixed phone sources.</li>
+          <li><strong>Vignette</strong> soft, ≤ 35% river-deep, edges only. Never a spotlight.</li>
+        </ul>
+        <div class="ad-note" style="margin-top: var(--space-5);">
+          <strong>CSS reference:</strong> <code style="font-family: var(--font-data); font-size: var(--text-caption);">filter: contrast(1.06) saturate(0.92) sepia(0.10) hue-rotate(-6deg) brightness(1.02)</code> + <code style="font-family: var(--font-data); font-size: var(--text-caption);">.ad-grain</code> + <code style="font-family: var(--font-data); font-size: var(--text-caption);">.ad-vignette</code>. Prefer grading source files; use CSS only as a safety net.
+        </div>
+      </div>
+      <div class="col-6">
+        <h3 class="h4">Overlay system</h3>
+        <div class="grid" style="gap: var(--space-4);">
+          <div class="col-6"><div class="ad-photo scrim-25" style="aspect-ratio: 16/10;"><div class="scrim-text">Scrim 25 — captions over quiet corners</div></div></div>
+          <div class="col-6"><div class="ad-photo scrim-50" style="aspect-ratio: 16/10;"><div class="scrim-text">Scrim 50 — headings over imagery</div></div></div>
+          <div class="col-6"><div class="ad-photo scrim-75" style="aspect-ratio: 16/10;"><div class="scrim-text">Scrim 75 — full text sections on photo</div></div></div>
+          <div class="col-6"><div class="ad-photo scrim-brass" style="aspect-ratio: 16/10;"><div class="scrim-text">Brass scrim — celebration moments only</div></div></div>
+        </div>
+        <p class="caption" style="margin-top: var(--space-3);">Rule: text on imagery always sits on a scrim, and the scrim is always river-deep — never grey, never pure black. Brass scrim is reserved for scholarship & award content.</p>
+      </div>
+    </div>
+
+    <div class="ad-note">
+      <strong>Consistency law:</strong> one grade across the entire platform. No section gets its own "look." If two images sit side by side and feel like different websites, one of them is wrong.
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 SHAPE LANGUAGE ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">03 · Shape language</span>
+      <h2 class="h2">Nothing sharp survives the river</h2>
+      <p class="lede">Water rounds everything it touches. Corners are soft, dividers meander, masks are river stones. Hard 90° corners exist only in data tables — where precision is the point.</p>
+    </div>
+
+    <div class="grid ad-block">
+      <div class="col-4">
+        <div class="ad-photo grade-dusk mask-meander" style="aspect-ratio: 1;"></div>
+        <p class="caption" style="margin-top: var(--space-3); text-align:center;">River-stone mask — feature portraits, founder page</p>
+      </div>
+      <div class="col-4">
+        <div class="ad-photo grade-dusk mask-arch" style="aspect-ratio: 1;"></div>
+        <p class="caption" style="margin-top: var(--space-3); text-align:center;">Arch mask — programme headers, doorway-to-opportunity motif</p>
+      </div>
+      <div class="col-4">
+        <div class="ad-photo grade-dusk img-frame" style="aspect-ratio: 1; border-radius: var(--radius-lg);"></div>
+        <p class="caption" style="margin-top: var(--space-3); text-align:center;">Standard frame — radius-lg, the default for all media</p>
+      </div>
+    </div>
+
+    <h3 class="h4">Section dividers — the meander</h3>
+    <p class="small text-soft" style="max-width: 44rem;">Sections don't end with straight lines; they hand over like a river bend. Two divider curves exist — gentle (default) and full meander (before dark "pool" sections). Always a single path, never stacked waves.</p>
+    <svg class="divider-demo ad-block" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,40 C200,10 400,70 600,40 S1000,10 1200,40 L1200,80 L0,80 Z" fill="var(--river-deep)"/>
+      <path d="M0,40 C200,10 400,70 600,40 S1000,10 1200,40" fill="none" stroke="var(--brass)" stroke-width="2" opacity="0.6"/>
+    </svg>
+
+    <h3 class="h4">Border philosophy</h3>
+    <div class="grid">
+      <div class="col-6"><div class="ad-note">On <strong>light surfaces</strong>: 1px hairlines in <code style="font-family:var(--font-data)">--line</code>, corners never tighter than radius-sm. Borders separate; they never decorate.</div></div>
+      <div class="col-6"><div class="ad-note">On <strong>dark surfaces</strong>: no borders — depth comes from glow and elevation. The river at night has no outlines, only lights.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 BACKGROUND LANGUAGE ============ -->
+<section class="section section--sand-deep">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">04 · Background language</span>
+      <h2 class="h2">Textures you feel, not see</h2>
+      <p class="lede">Four ambient patterns, all derived from the Delta. Maximum opacity 10%, never behind body paragraphs, never more than one per section.</p>
+    </div>
+
+    <div class="grid ad-block">
+      <div class="col-6"><div class="ad-bg-demo bg-contours"><span class="caption">Delta contours — map/topography sections, About</span></div></div>
+      <div class="col-6"><div class="ad-bg-demo bg-settlements"><span class="caption" style="color: var(--foam-soft);">Settlement lights — dark sections, impact & map</span></div></div>
+      <div class="col-6"><div class="ad-bg-demo bg-ripple"><span class="caption">Ripple rings — community & partnership sections</span></div></div>
+      <div class="col-6"><div class="ad-bg-demo bg-sandpaper"><span class="caption">Sand paper — long-form reading, stories, news</span></div></div>
+    </div>
+
+    <h3 class="h4">Surface hierarchy</h3>
+    <p class="small text-soft" style="max-width: 44rem; margin-bottom: var(--space-5);">The page reads like the Delta in cross-section — riverbank to deep water. Depth increases as importance increases:</p>
+    <table style="border-collapse: collapse; width: 100%; font-size: var(--text-small);">
+      <tr><td style="padding: var(--space-3); background: var(--sand); border: 1px solid var(--line);">1 · Sand — the ground. Default page background.</td></tr>
+      <tr><td style="padding: var(--space-3); background: var(--sand-deep); border: 1px solid var(--line);">2 · Sand deep — alternate sections, quiet rhythm shifts.</td></tr>
+      <tr><td style="padding: var(--space-3); background: var(--paper); border: 1px solid var(--line);">3 · Paper — cards. Content held above the ground.</td></tr>
+      <tr><td style="padding: var(--space-3); background: var(--grad-dusk); color: var(--foam); border: 1px solid var(--line);">4 · River deep — the pools. Reserved for the most important water: impact, the map, the intro, quotes.</td></tr>
+    </table>
+    <p class="caption" style="margin-top: var(--space-3);">Rule of pools: a dark section is a destination, not a rhythm device. Maximum two pools per page.</p>
+  </div>
+</section>
+
+<!-- ============ 05 ICONOGRAPHY ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">05 · Iconography</span>
+      <h2 class="h2">Drawn with one pen</h2>
+      <p class="lede">Every icon on the platform obeys one drawing rule: a 24px grid, 2px stroke, rounded caps and joins, corners echoing the radius scale. Line only — no filled icons, no duotone, no emoji as UI.</p>
+    </div>
+    <div class="ad-icon-grid ad-block">
+      <div class="ad-icon-cell"><svg viewBox="0 0 24 24"><path d="M3 13c3-4 6 4 9 0s6 4 9 0"/><path d="M3 18c3-4 6 4 9 0s6 4 9 0"/></svg><span class="caption">river</span></div>
+      <div class="ad-icon-cell"><svg viewBox="0 0 24 24"><path d="M4 19V8l8-4 8 4v11"/><path d="M9 19v-6h6v6"/></svg><span class="caption">school</span></div>
+      <div class="ad-icon-cell"><svg viewBox="0 0 24 24"><path d="M4 6h7a3 3 0 0 1 3 3v10a2 2 0 0 0-2-2H4z"/><path d="M20 6h-6a0 0 0 0 0 0 0v11a2 2 0 0 1 2 2h4z"/></svg><span class="caption">book</span></div>
+      <div class="ad-icon-cell"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg><span class="caption">student</span></div>
+      <div class="ad-icon-cell"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.3 5.5.8-4 4 1 5.9-5-2.8-5 2.8 1-5.9-4-4 5.5-.8z"/></svg><span class="caption">award</span></div>
+      <div class="ad-icon-cell"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="2 4"/></svg><span class="caption">community</span></div>
+    </div>
+    <div class="grid">
+      <div class="col-4"><div class="ad-note"><strong>Sizing:</strong> 20px inline with text · 24px in buttons/nav · 26px inside icon-wraps. Never scaled arbitrarily.</div></div>
+      <div class="col-4"><div class="ad-note"><strong>Color:</strong> icons inherit <code style="font-family:var(--font-data)">currentColor</code>. River on light, foam on dark, current only inside glow wraps.</div></div>
+      <div class="col-4"><div class="ad-note"><strong>Usage:</strong> icons label, never decorate. If removing the icon loses no meaning, remove the icon.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 DECORATIVE MOTIFS ============ -->
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">06 · Decorative motifs</span>
+      <h2 class="h2">The recurring cast</h2>
+      <p class="lede">Five motifs repeat across the platform. Each one means something specific — they are vocabulary, not garnish.</p>
+    </div>
+
+    <div class="grid">
+      <div class="col-6 ad-block">
+        <h3 class="h4" style="display:flex; align-items:center; gap: var(--space-3);"><span class="river-dot"></span> River markers</h3>
+        <p class="small text-soft">One glowing dot = one school = one light on the river. Current-teal for schools, brass for milestones. They appear on the map, the timeline spine, and the intro. Never used as bullet points.</p>
+        <h3 class="h4" style="margin-top: var(--space-6);">Journey indicators</h3>
+        <div class="journey">
+          <svg viewBox="0 0 600 96" aria-hidden="true">
+            <path d="M20 70 C 140 20, 240 90, 340 45 S 520 30, 580 55" fill="none" stroke="var(--current)" stroke-width="2" stroke-dasharray="1 8" stroke-linecap="round" opacity="0.7"/>
+            <circle cx="20" cy="70" r="5" fill="var(--brass-bright)"/>
+            <circle cx="340" cy="45" r="5" fill="var(--current)"/>
+            <circle cx="580" cy="55" r="5" fill="var(--current)"/>
+          </svg>
+        </div>
+        <p class="small text-soft">A dotted meander connecting stops — used for outreach routes, multi-day programmes, and "how we work" flows. The brass dot is always the origin.</p>
+      </div>
+      <div class="col-6">
+        <h3 class="h4">Scholarship highlights</h3>
+        <p class="small text-soft" style="margin-bottom: var(--space-5);">Scholarship and award content is the only place the brass scrim, brass badge, and <span style="background: var(--grad-brass); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 600;">brass gradient text</span> combine. Gold is earned on this platform — scarcity keeps it meaningful.</p>
+        <h3 class="h4">Brass accents</h3>
+        <p class="small text-soft" style="margin-bottom: var(--space-5);">The 28px brass tick (seen in every eyebrow) is the smallest unit of the identity. It may underline key figures and mark active nav states. It never grows into a full-width bar.</p>
+        <h3 class="h4" style="display:flex; align-items:center; gap: var(--space-3);"><span class="icon-wrap icon-wrap--glow" style="width:40px;height:40px;"><svg viewBox="0 0 24 24" style="width:20px;height:20px;" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="2 4"/></svg></span> Community markers</h3>
+        <p class="small text-soft">Concentric ripple rings radiate from community names on the map and partner sections — one act, widening circles. The ripple never exceeds three rings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 MOTION PERSONALITY ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">07 · Motion personality</span>
+      <h2 class="h2">The site moves like water</h2>
+      <p class="lede">These are principles, not animations. Sprint 4 will implement; this defines the temperament every implementation must obey: unhurried, continuous, directional — water never jerks.</p>
+    </div>
+
+    <div class="grid">
+      <div class="col-4 card ad-block">
+        <p class="motion-word">Flow</p>
+        <p class="small text-soft" style="margin:0;">Continuous ambient movement that never demands attention — the river-line, the timeline spine, gradient drift. <strong>Use:</strong> identity elements, always-on. <strong>Never:</strong> on content or text.</p>
+      </div>
+      <div class="col-4 card ad-block">
+        <p class="motion-word">Ripple</p>
+        <p class="small text-soft" style="margin:0;">Response radiating from a touch — button presses, map marker taps, card selection. Feedback expands outward and settles fast. <strong>Use:</strong> every interactive acknowledgment. <strong>Never:</strong> self-triggering.</p>
+      </div>
+      <div class="col-4 card ad-block">
+        <p class="motion-word">Drift</p>
+        <p class="small text-soft" style="margin:0;">Idle, weightless float — river dots, decorative marks, hero imagery breathing at rest. Barely perceptible. <strong>Use:</strong> atmosphere while the user reads. <strong>Never:</strong> more than 6px of travel.</p>
+      </div>
+      <div class="col-4 card">
+        <p class="motion-word">Current</p>
+        <p class="small text-soft" style="margin:0;">Scroll-driven, directional reveal — content enters moving the way the user is moving, like being carried downstream. Parallax belongs here. <strong>Use:</strong> section reveals, image sequences. <strong>Never:</strong> against scroll direction.</p>
+      </div>
+      <div class="col-4 card">
+        <p class="motion-word">Surge</p>
+        <p class="small text-soft" style="margin:0;">The one loud moment — counters climbing to 9,500, the map lighting up, the intro's pull-back. A surge is earned and rare. <strong>Use:</strong> maximum one per viewport. <strong>Never:</strong> two surges competing.</p>
+      </div>
+      <div class="col-4 card" style="background: var(--sand-deep);">
+        <p class="motion-word" style="color: var(--ink-faint);">Stillness</p>
+        <p class="small text-soft" style="margin:0;">The sixth principle: most of the page doesn't move. Reading surfaces, forms, and data tables are still water. Motion means something here precisely because it's outnumbered by calm.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 VIDEO DIRECTION ============ -->
+<section class="section section--sand-deep">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">08 · Video direction</span>
+      <h2 class="h2">Future-proof film rules</h2>
+      <p class="lede">Written now so the first frame ever shot already belongs to the platform.</p>
+    </div>
+    <div class="grid">
+      <div class="col-6">
+        <h3 class="h4">Camera</h3>
+        <ul class="small text-soft" style="padding-left: var(--space-5);">
+          <li>Movement is Flow: slow push-ins, gentle laterals, stabilized handheld. No whip pans, no crash zooms, no speed ramps.</li>
+          <li>Drone follows the water's path — the signature establishing move.</li>
+          <li>Interviews: static frame, subject on a third, environment visible and defocused.</li>
+        </ul>
+        <h3 class="h4" style="margin-top: var(--space-6);">Grading &amp; sound</h3>
+        <ul class="small text-soft" style="padding-left: var(--space-5);">
+          <li>The Dusk on Water grade applies to motion identically — one LUT, exported alongside the photo preset.</li>
+          <li>Ambient sound stays under voices: water, classrooms, outboard engines. Music is sparse and never triumphant-stock.</li>
+        </ul>
+      </div>
+      <div class="col-6">
+        <h3 class="h4">Transitions &amp; subtitles</h3>
+        <ul class="small text-soft" style="padding-left: var(--space-5);">
+          <li>Cut on action as default. Cross-dissolve is reserved for passage-of-time over water shots. No wipes, spins, or template transitions.</li>
+          <li>Subtitles always on by default: Archivo Medium, foam on a 55% river-deep pill, lower third, safe margins. Burned for social, tracked (.vtt) for the site.</li>
+        </ul>
+        <h3 class="h4" style="margin-top: var(--space-6);">Aspect ratios</h3>
+        <ul class="small text-soft" style="padding-left: var(--space-5);">
+          <li><strong>21:9</strong> — river cinematics and the intro loop only.</li>
+          <li><strong>16:9</strong> — site heroes, documentary features, news.</li>
+          <li><strong>4:5 / 9:16</strong> — social cutdowns; framed at capture, never cropped blind.</li>
+          <li>All web video: muted autoplay loops ≤ 12s for ambience, click-to-play with sound for stories. Poster frame mandatory.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 EMOTIONAL LANGUAGE ============ -->
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">09 · Emotional design language</span>
+      <h2 class="h2">Why every rule exists</h2>
+      <p class="lede">Five feelings the platform must produce. Every decision above traces back to one of them.</p>
+    </div>
+
+    <div class="emotion-row">
+      <span class="emotion-name">Hope</span>
+      <p class="small text-soft" style="margin:0;">Light rising from dark water. Brass and current glows exist only against river-deep; dawn-toned imagery; counters that climb, never fall; the intro that begins with one light and ends with thousands. Hope on this platform is always <em>directional</em> — upward, outward, downstream.</p>
+    </div>
+    <div class="emotion-row">
+      <span class="emotion-name">Trust</span>
+      <p class="small text-soft" style="margin:0;">Documented reality. Documentary photography with no stock and no staging; tabular mono figures for every statistic; captions naming place and date; restrained saturation. Trust is why the grade is honest and the motion is calm — nothing on this site oversells.</p>
+    </div>
+    <div class="emotion-row">
+      <span class="emotion-name">Growth</span>
+      <p class="small text-soft" style="margin:0;">Everything reveals bottom-to-top; timelines flow downstream gaining tributaries; the journey motif always moves left-to-right toward a light. Growth is encoded as accumulation — the archive visibly getting larger each year.</p>
+    </div>
+    <div class="emotion-row">
+      <span class="emotion-name">Education</span>
+      <p class="small text-soft" style="margin:0;">The editorial voice: Fraunces headlines like a well-set book, sand-paper texture on reading surfaces, generous line-height, the book and school icons drawn with one pen. The platform itself should feel literate — a thing made by people who value learning.</p>
+    </div>
+    <div class="emotion-row" style="border-bottom: 0;">
+      <span class="emotion-name">Community</span>
+      <p class="small text-soft" style="margin:0;">The ripple. One act, widening rings; groups in frame rather than lone heroes; the founder photographed among, never above; plural copy — "we reached," "our students." No single element of this identity works alone, and that's the point.</p>
+    </div>
+
+    <hr class="river-line">
+    <div class="card card--quote" style="max-width: 44rem;">
+      <blockquote class="quote" style="font-size: var(--text-h3);">If a design choice can't be traced to one of these five feelings, it's decoration — and decoration gets cut.
+        <span class="quote-attribution">— The one law of this document</span>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="section--tight section--dark section">
+  <div class="container">
+    <hr class="river-line" style="margin-top:0">
+    <p class="caption" style="color: var(--foam-soft);">Dubri Timiyan Foundation — Art Direction v1.0 · Sprint 1.5 · Companion to The River System · Built by 201 Web Services</p>
+  </div>
+</footer>
+
+</body>
+</html>

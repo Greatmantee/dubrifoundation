@@ -1,0 +1,285 @@
+/* ============================================================
+   DUBRI TIMIYAN FOUNDATION — MOTION LAYER v1.0
+   Sprint 5 (motion pass). Requires design-system.css +
+   shell.css + home.css (ALL FROZEN — nothing overridden).
+   Every rule here maps to one of the five motion principles:
+   FLOW · RIPPLE · DRIFT · CURRENT · SURGE  (+ Stillness)
+   GPU discipline: transform + opacity only. No layout thrash.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   THE RIVER INTRO — the Surge of surges. Injected by motion.js
+   on the homepage, once per session. Skippable. Removed
+   entirely under prefers-reduced-motion.
+   ------------------------------------------------------------ */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-river);
+  background: var(--grad-dusk);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 900ms var(--ease-in-out), visibility 0s linear 900ms;
+}
+.intro.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.intro-stage {
+  position: relative;
+  width: min(880px, 92vw);
+  transform: translateZ(0);
+  transition: transform var(--dur-river) var(--ease-drift), opacity var(--dur-river) var(--ease-drift);
+}
+/* Phase 4: the pull-back — the river becomes the Delta */
+.intro.is-pullback .intro-stage { transform: scale(0.62) translateY(-6%); }
+
+.intro-river { width: 100%; height: auto; overflow: visible; display: block; }
+
+/* Main channel draws itself — FLOW */
+.intro-main {
+  fill: none;
+  stroke: var(--current);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  filter: drop-shadow(0 0 10px rgba(0,183,232,0.55));
+}
+.intro.is-playing .intro-main { animation: intro-draw 2.2s var(--ease-drift) forwards; }
+@keyframes intro-draw { to { stroke-dashoffset: 0; } }
+
+/* Tributaries appear at the pull-back — the Delta reveals */
+.intro-branch {
+  fill: none;
+  stroke: var(--current);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0;
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  filter: drop-shadow(0 0 6px rgba(0,183,232,0.4));
+}
+.intro.is-pullback .intro-branch {
+  animation: intro-branch 1.2s var(--ease-drift) forwards;
+}
+.intro.is-pullback .intro-branch:nth-of-type(2) { animation-delay: 120ms; }
+.intro.is-pullback .intro-branch:nth-of-type(3) { animation-delay: 240ms; }
+.intro.is-pullback .intro-branch:nth-of-type(4) { animation-delay: 360ms; }
+@keyframes intro-branch { to { opacity: 0.8; stroke-dashoffset: 0; } }
+
+/* School lights — each dot a school, staggered by motion.js via --d */
+.intro-light {
+  fill: var(--dubri-cyan);
+  opacity: 0;
+  transform-origin: center;
+  transform-box: fill-box;
+  filter: drop-shadow(0 0 6px rgba(0,183,232,0.85));
+}
+.intro.is-playing .intro-light {
+  animation: intro-light 600ms var(--ease-spring) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes intro-light {
+  0%   { opacity: 0; transform: scale(0.2); }
+  70%  { opacity: 1; transform: scale(1.25); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Counter line — SURGE */
+.intro-count {
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(100% + var(--space-6));
+  text-align: center;
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.25rem, 1rem + 2vw, 2rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--foam);
+}
+.intro-count .n { color: var(--dubri-cyan); }
+
+/* Tagline — arrives with the pull-back */
+.intro-tagline {
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(100% + var(--space-6));
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.1rem + 2.4vw, 2.5rem);
+  font-weight: 500;
+  color: var(--foam);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 800ms var(--ease-out), transform 800ms var(--ease-out);
+}
+.intro-tagline em { font-style: italic; color: var(--dubri-cyan); }
+.intro.is-pullback .intro-tagline { opacity: 1; transform: none; }
+.intro.is-pullback .intro-count { opacity: 0; transition: opacity 400ms var(--ease-out); }
+
+.intro-skip {
+  position: absolute;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  background: transparent;
+  border: 1px solid rgba(242,247,245,0.3);
+  color: var(--foam-soft);
+  font-family: var(--font-data);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.intro-skip:hover, .intro-skip:focus-visible { color: var(--foam); border-color: var(--foam); }
+
+/* ------------------------------------------------------------
+   RIPPLE — feedback radiating from every press
+   Applied to .btn and interactive markers by motion.js.
+   ------------------------------------------------------------ */
+.ripple-host { position: relative; overflow: hidden; }
+.ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.25;
+  transform: scale(0);
+  animation: ripple-out 600ms var(--ease-out) forwards;
+  pointer-events: none;
+}
+@keyframes ripple-out {
+  to { transform: scale(2.6); opacity: 0; }
+}
+
+/* ------------------------------------------------------------
+   CURRENT — scroll-driven reveals
+   motion.js tags frozen markup with .reveal at runtime, so the
+   HTML never changes. These extend Sprint 1 primitives only
+   with choreography classes; base .reveal is untouched.
+   ------------------------------------------------------------ */
+.reveal--soft { --reveal-distance: 16px; }
+.reveal--far  { --reveal-distance: 44px; }
+
+/* Impact figures settle with a Surge once counted */
+.impact-figure.is-counting { animation: counter-settle var(--dur-slow) var(--ease-spring); }
+
+/* Ribbon draw — brass thread under section headers (FLOW, once) */
+.ribbon {
+  display: block;
+  height: 2px;
+  width: 72px;
+  margin-top: var(--space-4);
+  background: var(--grad-brass);
+  border-radius: var(--radius-pill);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 900ms var(--ease-drift) 150ms;
+}
+.is-visible .ribbon, .ribbon.is-visible { transform: scaleX(1); }
+
+/* Hero figure drift + parallax hook (CURRENT, driven by JS var) */
+.hero-figure { transform: translate3d(0, calc(var(--py, 0) * 1px), 0); }
+.hero-figure-inset { transform: translate3d(0, calc(var(--py, 0) * -0.6px), 0); }
+
+/* ------------------------------------------------------------
+   GALLERY TRANSITIONS
+   Tiles surface on a staggered Current; hover breathes (DRIFT).
+   ------------------------------------------------------------ */
+.gallery-mosaic .photo {
+  transition: transform var(--dur-slow) var(--ease-drift), box-shadow var(--dur-slow) var(--ease-drift);
+}
+.gallery-mosaic .photo:hover {
+  transform: scale(1.015);
+  box-shadow: var(--shadow-xl), var(--glow-current);
+  z-index: 1;
+}
+.gallery-mosaic .photo .photo-note { transition: opacity var(--dur-base) var(--ease-out); }
+.gallery-mosaic .photo:hover .photo-note { opacity: 1; }
+
+/* ------------------------------------------------------------
+   HOVER INTERACTIONS — refinements only (Stillness elsewhere)
+   ------------------------------------------------------------ */
+.programme-row { transition: background-color var(--dur-fast) var(--ease-out); }
+.programme-row:hover { background: rgba(11,111,164, 0.03); }
+.photo { transition: filter var(--dur-slow) var(--ease-drift); }
+.story-figure .photo:hover, .hero-figure .photo:hover { filter: contrast(1.06) saturate(0.98) sepia(0.10) hue-rotate(-6deg) brightness(1.05); }
+
+/* ------------------------------------------------------------
+   TIMELINE PROGRESSION (module — for timeline pages)
+   Spine draws downstream as it enters; each brass light ignites
+   as its card reveals. Uses frozen .timeline / .card--timeline.
+   ------------------------------------------------------------ */
+.timeline.motion-armed::before {
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: none;
+}
+.timeline.motion-armed.is-visible::before {
+  transform: scaleY(1);
+  transition: transform 1.6s var(--ease-drift);
+  animation: river-flow-y 8s linear 1.6s infinite;
+}
+.timeline.motion-armed .card--timeline::before {
+  opacity: 0;
+  transform: scale(0.3);
+  transition: opacity 500ms var(--ease-spring), transform 500ms var(--ease-spring);
+}
+.timeline.motion-armed .card--timeline.is-visible::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ------------------------------------------------------------
+   INTERACTIVE MAP TRANSITIONS (module — for the map page)
+   Markers pop in with Surge; selection radiates Ripple rings;
+   detail panels crossfade on Current.
+   ------------------------------------------------------------ */
+.map-marker {
+  transform-origin: center;
+  transform-box: fill-box;
+  opacity: 0;
+  transform: scale(0.2);
+  transition: opacity 500ms var(--ease-spring), transform 500ms var(--ease-spring);
+  transition-delay: var(--d, 0ms);
+  cursor: pointer;
+}
+.map-marker.is-visible { opacity: 1; transform: scale(1); }
+.map-marker.is-active { filter: drop-shadow(0 0 10px rgba(0,183,232,0.8)); }
+.map-ring {
+  fill: none;
+  stroke: var(--current);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-origin: center;
+  transform-box: fill-box;
+  pointer-events: none;
+}
+.map-ring.is-rippling { animation: map-ripple 900ms var(--ease-out) forwards; }
+@keyframes map-ripple {
+  0%   { opacity: 0.7; transform: scale(0.4); }
+  100% { opacity: 0;   transform: scale(2.4); }
+}
+.map-panel {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+.map-panel.is-open { opacity: 1; transform: none; }
+
+/* ------------------------------------------------------------
+   REDUCED MOTION — total collapse
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none !important; }
+  .ripple-wave { display: none; }
+  .ribbon { transform: scaleX(1); transition: none; }
+  .hero-figure, .hero-figure-inset { transform: none; }
+  .gallery-mosaic .photo, .gallery-mosaic .photo:hover { transform: none; }
+  .timeline.motion-armed::before { transform: scaleY(1); }
+  .timeline.motion-armed .card--timeline::before { opacity: 1; transform: scale(1); }
+  .map-marker { opacity: 1; transform: scale(1); transition: none; }
+}

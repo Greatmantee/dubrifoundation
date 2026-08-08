@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stories — Dubri Timiyan Foundation</title>
+<meta name="description" content="Field reports and coverage from the Foundation’s outreach.">
+<meta name="robots" content="noindex"><!-- remove at launch -->
+<link rel="stylesheet" href="design-system.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
+</head>
+<body>
+<div class="route-curtain" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"></div>
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="page">
+<header>
+  <nav class="nav" aria-label="Primary">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html"><img class="nav-brand-logo nav-brand-logo--dark" src="images/logo.png" alt="Dubri Timiyan Foundation" width="339" height="83"><img class="nav-brand-logo nav-brand-logo--light" src="images/logo-light.png" alt="" aria-hidden="true" width="339" height="83"></a>
+      <ul class="nav-links">
+        <li><button class="nav-link" data-mega-trigger aria-controls="mega-programmes" aria-expanded="false" aria-haspopup="true">Programmes <svg class="chevron" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg></button></li>
+        <li><a class="nav-link" href="impact.html">Impact</a></li>
+        <li><a class="nav-link" href="stories.html" aria-current="page">Stories</a></li>
+        <li><a class="nav-link" href="media.html">Media</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+      </ul>
+      <a class="btn btn--primary btn--sm nav-cta" href="donate.html">Support the work</a>
+      <button class="nav-burger" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mega" id="mega-programmes">
+    <div class="mega-inner">
+      <div class="mega-intro">
+        <span class="eyebrow">Programmes</span>
+        <h3>Five ways one vision moves</h3>
+        <p>Every initiative flows from a single belief: education first. These are the five channels it travels through.</p>
+        <a class="btn btn--ghost btn--sm" href="programmes.html">View all programmes</a>
+      </div>
+      <ul class="mega-items"><!-- populated from DTFData by render.js --></ul>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <ul class="mobile-nav-links">
+      <li style="--i:0"><a class="mobile-nav-link" href="programmes.html"><span class="mobile-nav-index">01</span> Programmes</a></li>
+      <li style="--i:1"><a class="mobile-nav-link" href="impact.html"><span class="mobile-nav-index">02</span> Impact</a></li>
+      <li style="--i:2"><a class="mobile-nav-link" href="stories.html"><span class="mobile-nav-index">03</span> Stories</a></li>
+      <li style="--i:3"><a class="mobile-nav-link" href="media.html"><span class="mobile-nav-index">04</span> Media</a></li>
+      <li style="--i:4"><a class="mobile-nav-link" href="about.html"><span class="mobile-nav-index">05</span> About</a></li>
+    </ul>
+    <div class="mobile-nav-footer">
+      <a class="btn btn--primary" href="donate.html">Support the work</a>
+      <span class="caption" style="color: var(--foam-soft);">Impacting Society Differently</span>
+    </div>
+  </div>
+</header>
+<main class="page-main" id="main">
+  <section class="page-hero" data-theme="dark">
+    <div class="container container--xl">
+      <nav aria-label="Breadcrumb"><ol class="breadcrumbs">
+        <li><a href="index.html">Home</a></li><li><span aria-current="page">Stories</span></li>
+      </ol></nav>
+      <h1 class="page-hero-title">From the field, <em>in their words.</em></h1>
+      <p class="lede">Reports and coverage from the communities the Foundation serves — told as they happened.</p>
+    </div>
+  </section>
+  <section class="section" data-theme="light">
+    <div class="container container--xl">
+      <div class="cards-3" id="stories-grid"><!-- DTFData.stories --></div>
+    </div>
+  </section>
+  <section class="section" data-theme="light">
+    <div class="container container--xl">
+      <div class="cta-panel">
+        <div>
+          <span class="eyebrow" style="color: var(--current);">Join the current</span>
+          <h2 class="cta-title">The river doesn’t stop. <em>Neither do we.</em></h2>
+          <p>Partner with the Foundation, volunteer on an outreach, or help carry the next programme further downstream.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary btn--lg" href="donate.html">Support the work</a>
+            <a class="btn btn--ghost" href="partners.html">Become a partner</a>
+          </div>
+        </div>
+        <div class="cta-side"><div class="photo photo--port"><picture>
+            <source type="image/avif" srcset="images/cta-river-560.avif 560w, images/cta-river-1120.avif 1120w" sizes="(max-width: 768px) 90vw, 34vw">
+            <source type="image/webp" srcset="images/cta-river-560.webp 560w, images/cta-river-1120.webp 1120w" sizes="(max-width: 768px) 90vw, 34vw">
+            <img src="images/cta-river-560.jpg" srcset="images/cta-river-560.jpg 560w, images/cta-river-1120.jpg 1120w" sizes="(max-width: 768px) 90vw, 34vw" alt="Foundation facilitators travel by boat along a Niger Delta river to reach a riverine community for an outreach." width="880" height="1100" loading="lazy" decoding="async"></picture><span class="photo-note">Niger Delta · Outreach · by water</span></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" data-theme="dark">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="nav-brand" href="index.html"><img class="nav-brand-logo" src="images/logo-light.png" alt="Dubri Timiyan Foundation" width="339" height="83"></a>
+        <p><!-- mission from DTFData --></p>
+      </div>
+      <div>
+        <h4 class="footer-heading">Explore</h4>
+        <ul class="footer-links">
+          <li><a href="programmes.html">Programmes</a></li>
+          <li><a href="impact.html">Impact</a></li>
+          <li><a href="stories.html">Stories</a></li>
+          <li><a href="media.html">Media Centre</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Foundation</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="founder.html">The Founder</a></li>
+          <li><a href="partners.html">Partners</a></li>
+          <li><a href="volunteer.html">Volunteer</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Stay close to the river</h4>
+        <p class="small" style="color: var(--foam-soft); margin: 0;">Occasional updates from the field. No noise.</p>
+        <form class="footer-form" onsubmit="return false;">
+          <label class="visually-hidden" for="footer-email">Email address</label>
+          <input class="input" id="footer-email" type="email" placeholder="Email address" autocomplete="email">
+          <button class="btn btn--primary" type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    <hr class="river-line" style="margin: 0 0 var(--space-5);">
+    <div class="footer-bottom">
+      <span>© 2026 Dubri Timiyan Foundation</span>
+      <span>Site by <a class="river-link" href="index.html">201 Web Services</a></span>
+    </div>
+  </div>
+</footer>
+</div>
+<script src="shell.js"></script>
+<script src="dtf-data.js"></script>
+<script src="render.js"></script>
+<script src="render-pages.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>
